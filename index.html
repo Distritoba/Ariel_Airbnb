@@ -49,6 +49,13 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 .heatmap td{text-align:center;padding:12px 6px;border-radius:6px;font-weight:500;font-size:.88rem;transition:transform .15s}
 .heatmap td:hover{transform:scale(1.07)}
 .heatmap td.star{background:var(--gold)!important;color:#fff!important;font-weight:700;box-shadow:0 0 0 2px var(--green)}
+.pl-table{border-collapse:collapse;width:100%;min-width:720px;background:#fff;font-size:.9rem}
+.pl-table th{background:var(--green);color:#fff;font-weight:500;padding:9px 10px;text-align:right}.pl-table th:first-child{text-align:left}
+.pl-table td{padding:9px 10px;border-bottom:1px solid #eee;text-align:right}.pl-table td:first-child{text-align:left}
+.pl-table tr.pl-sub td{font-weight:600;border-top:1px solid #bbb}
+.pl-table tr.pl-final td{background:#E8F5E9;color:var(--green);font-weight:700;border-top:2px solid var(--green)}
+.pl-table tr.pl-pct td{color:#777;font-style:italic}
+.pl-table th.base{background:var(--gold)}
 .chart-box{background:#fff;border-radius:14px;padding:20px;margin-top:24px;height:380px}
 .strategy{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .strategy-item{background:#fff;border-radius:12px;padding:22px;border-left:4px solid var(--gold)}
@@ -60,7 +67,7 @@ footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
 </head>
 <body>
 <nav><span class="brand">Distrito BA</span>
-<div class="links"><a href="#depto">El depto</a><a href="#mercado">Mercado</a><a href="#heatmap">Mapa de calor</a><a href="#proyeccion">Proyección</a><a href="#estrategia">Estrategia</a></div></nav>
+<div class="links"><a href="#depto">El depto</a><a href="#mercado">Mercado</a><a href="#heatmap">Mapa de calor</a><a href="#resultados">Resultados</a><a href="#proyeccion">Proyección</a><a href="#estrategia">Estrategia</a></div></nav>
 
 <header class="hero">
   <p class="tag">Propuesta para Ariel Liniado</p>
@@ -140,8 +147,16 @@ footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
   <div class="heatmap-wrapper"><table class="heatmap" id="heatmapTable"></table></div>
 </section>
 
+<section class="block" id="resultados">
+  <p class="section-tag">04 · Estado de resultados</p>
+  <h2>Estado de resultados del propietario</h2>
+  <p class="lead">De lo que pagan los huéspedes por el alojamiento, esto es lo que le queda a Ariel una vez descontadas la comisión de Airbnb, la gestión de Distrito BA y las expensas.</p>
+  <div class="heatmap-wrapper"><table class="pl-table" id="plTable"></table></div>
+  <p class="note">Gestión: 20% sobre los ingresos por alojamiento netos de la comisión de Airbnb. Anual = mensual × 12 (los factores de estacionalidad suman 12). Valores entre paréntesis = egresos.</p>
+</section>
+
 <section class="block" id="proyeccion">
-  <p class="section-tag">04 · Proyección 12 meses</p>
+  <p class="section-tag">05 · Proyección 12 meses</p>
   <h2>Cómo se reparte el año</h2>
   <p class="lead">Escenario base (USD 65/n · 80%) ajustado por estacionalidad: verano, julio y fin de año traen más demanda; mayo y junio son los meses flojos.</p>
   <div class="card" style="overflow-x:auto">
@@ -155,7 +170,7 @@ footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
 </section>
 
 <section class="block" id="estrategia">
-  <p class="section-tag">05 · Estrategia</p>
+  <p class="section-tag">06 · Estrategia</p>
   <h2>Cómo lo hacemos rendir</h2>
   <div class="strategy">
     <div class="strategy-item"><h4>🚀 Lanzamiento con reseñas</h4><p>Un anuncio nuevo arranca sin historial. Salimos unos dólares debajo del mercado las primeras semanas para sumar reseñas rápido, y después subimos el precio de forma escalonada.</p></div>
@@ -197,6 +212,21 @@ MESES.forEach((m,i)=>{const b=gb*F[i],s=b*(1-COM)-EXP,c=b*(1-COM)*(1-PM)-EXP;tb+
  rows+=`<tr><td>${m}</td><td>${F[i].toFixed(2).replace('.',',')}</td><td>USD ${fmt(b)}</td><td>USD ${fmt(s)}</td><td><strong>USD ${fmt(c)}</strong></td></tr>`});
 rows+=`<tr class="total"><td>Total anual</td><td>12,00</td><td>USD ${fmt(tb)}</td><td>USD ${fmt(ts)}</td><td>USD ${fmt(tc)}</td></tr>`;
 document.querySelector('#monthlyTable tbody').innerHTML=rows;
+
+// Estado de resultados
+(function(){
+ const SCN=[{n:'Conservador',p:58,o:.75},{n:'Base',p:65,o:.80},{n:'Optimista',p:75,o:.90}].map(s=>({...s,g:s.p*30*s.o}));
+ const L=[['Ingresos por alojamiento (bruto)',g=>g,0],['(−) Comisión Airbnb (15,5%)',g=>-g*COM,0],['Ingresos netos de Airbnb',g=>g*(1-COM),1],
+  ['(−) Gestión Distrito BA (20%)',g=>-g*(1-COM)*PM,0],['Resultado antes de expensas',g=>g*(1-COM)*(1-PM),1],['(−) Expensas',g=>-EXP,0],
+  ['Resultado neto del propietario',g=>g*(1-COM)*(1-PM)-EXP,2]];
+ const f=v=>(v<0?'(':'')+'USD '+fmt(Math.abs(v))+(v<0?')':'');
+ const th=s=>`<th class="${s.n==='Base'?'base':''}">${s.n}</th>`;
+ let h='<thead><tr><th rowspan="2">Concepto</th><th colspan="3" style="text-align:center">Mensual (promedio)</th><th colspan="3" style="text-align:center">Anual (12 meses)</th></tr><tr>'+[...SCN,...SCN].map(th).join('')+'</tr></thead><tbody>';
+ h+='<tr class="pl-pct"><td>Supuestos: precio/noche · ocupación</td>'+[...SCN,...SCN].map(s=>`<td>USD ${s.p} · ${Math.round(s.o*100)}%</td>`).join('')+'</tr>';
+ L.forEach(([l,fn,t])=>{h+=`<tr class="${t==2?'pl-final':t==1?'pl-sub':''}"><td>${l}</td>`+SCN.map(s=>`<td>${f(fn(s.g))}</td>`).join('')+SCN.map(s=>`<td>${f(fn(s.g)*12)}</td>`).join('')+'</tr>'});
+ h+='<tr class="pl-pct"><td>Margen neto sobre bruto</td>'+[...SCN,...SCN].map(s=>`<td>${((s.g*(1-COM)*(1-PM)-EXP)/s.g*100).toFixed(1).replace('.',',')}%</td>`).join('')+'</tr>';
+ document.getElementById('plTable').innerHTML=h+'</tbody>';
+})();
 
 // Annual chart by scenario
 const SC=[{p:58,o:.75},{p:65,o:.80},{p:75,o:.90}];
