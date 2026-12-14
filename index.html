@@ -64,24 +64,43 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 footer{background:var(--green-dark);color:#cfc9bc;text-align:center;padding:30px;font-size:.85rem}
 footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
 
-  #equipamiento .equip-intro { max-width: 720px; color: #555; margin-bottom: 1.25rem; }
-  #equipamiento .equip-legend { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.75rem; font-size: .85rem; color: #555; }
-  #equipamiento .equip-legend span { display: inline-flex; align-items: center; gap: .4rem; }
-  #equipamiento .dot { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; }
-  #equipamiento .dot.o { background: var(--green); }
-  #equipamiento .dot.r { background: transparent; border: 1.5px solid var(--gold); }
-  #equipamiento .equip-grid { columns: 3 300px; column-gap: 1.25rem; }
-  #equipamiento .equip-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); break-inside: avoid; margin-bottom: 1.25rem; display: inline-block; width: 100%; }
-  #equipamiento .equip-card h3 { margin: 0; padding: .9rem 1.1rem; background: var(--green); color: #fff; font-family: 'Bakbak One', sans-serif; font-weight: 400; font-size: 1.1rem; letter-spacing: .02em; display: flex; justify-content: space-between; align-items: baseline; }
-  #equipamiento .equip-card h3 small { font-family: 'Inter', sans-serif; font-size: .75rem; opacity: .75; }
-  #equipamiento .equip-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .7rem 1.1rem; border-bottom: 1px solid #eee; }
-  #equipamiento .equip-row:last-child { border-bottom: 0; }
-  #equipamiento .equip-name { font-size: .92rem; color: #222; display: flex; gap: .5rem; align-items: flex-start; }
-  #equipamiento .equip-name .dot { margin-top: .4rem; flex: none; }
-  #equipamiento .equip-spec { display: block; font-size: .78rem; color: #888; margin-top: .15rem; }
-  #equipamiento .equip-qty { flex: none; background: var(--cream); color: var(--green); font-weight: 600; font-size: .82rem; padding: .25rem .65rem; border-radius: 999px; white-space: nowrap; }
-  #equipamiento .equip-note { margin-top: 1.5rem; font-size: .85rem; color: #777; }
-  @media print { #equipamiento .equip-grid { columns: 2; } #equipamiento .equip-card { margin-bottom: 1rem; box-shadow: none; border: 1px solid #ddd; } }
+  #equipamiento .eq-lead { max-width: 760px; color: #3d463e; margin-bottom: 28px; }
+  #equipamiento .eq-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  #equipamiento .eq-kpi { background: #fff; border-radius: 12px; padding: 20px; border-top: 4px solid var(--green); }
+  #equipamiento .eq-kpi.rec { border-top-color: var(--gold); }
+  #equipamiento .eq-kpi b { display: block; font-family: 'Bakbak One', sans-serif; font-weight: 400; font-size: 1.7rem; color: var(--green); line-height: 1.2; }
+  #equipamiento .eq-kpi small { color: #6b7268; font-size: .85rem; }
+  #equipamiento .eq-tabs { display: flex; flex-wrap: wrap; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; scrollbar-width: none; }
+  #equipamiento .eq-tabs::-webkit-scrollbar { display: none; }
+  #equipamiento .eq-tab { flex: none; font: 500 .9rem Inter, sans-serif; color: var(--green); background: #fff; border: 1px solid #e0dbd0; border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: background .15s, color .15s; }
+  #equipamiento .eq-tab:hover { border-color: var(--green); }
+  #equipamiento .eq-tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+  #equipamiento .eq-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
+  #equipamiento .eq-panel { display: none; }
+  #equipamiento .eq-panel.active { display: block; }
+  #equipamiento .eq-panel h3 { display: none; }
+  #equipamiento .eq-panel-note { padding: 12px 18px; font-size: .85rem; color: #6b7268; background: var(--cream); }
+  #equipamiento table.eq-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  #equipamiento .eq-table th { background: var(--green); color: #fff; font-weight: 500; text-align: left; padding: 11px 18px; }
+  #equipamiento .eq-table td { padding: 12px 18px; border-bottom: 1px solid #eee; vertical-align: top; }
+  #equipamiento .eq-table tr:last-child td { border-bottom: 0; }
+  #equipamiento .eq-table .eq-qty { width: 150px; font-weight: 600; color: var(--green); }
+  #equipamiento .eq-table th.eq-qty { color: #fff; }
+  #equipamiento .eq-table .eq-det { width: 38%; color: #6b7268; font-size: .88rem; }
+  #equipamiento .eq-table th.eq-det { color: #fff; font-size: .95rem; }
+  #equipamiento .eq-table tr.eq-group td { background: #faf8f4; color: var(--gold); font-weight: 600; font-size: .78rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 18px; }
+  #equipamiento .eq-table tr.eq-rec td:first-child { color: #3d463e; }
+  #equipamiento .eq-note { margin-top: 14px; font-size: .8rem; color: #6b7268; }
+  @media (max-width: 640px) {
+    #equipamiento .eq-table .eq-det { display: none; }
+    #equipamiento .eq-table .eq-qty { width: 110px; }
+    #equipamiento .eq-tabs { flex-wrap: nowrap; }
+  }
+  @media print {
+    #equipamiento .eq-tabs { display: none; }
+    #equipamiento .eq-panel { display: block !important; break-inside: avoid; margin-bottom: 16px; }
+    #equipamiento .eq-panel h3 { display: block; color: var(--green); padding: 10px 18px 0; }
+  }
 </style>
 </head>
 <body>
@@ -203,14 +222,12 @@ footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
 
 <section class="block" id="equipamiento">
   <p class="section-tag">07 · Equipamiento</p>
-  <h2>Qué necesita el depto</h2>
-  <p class="equip-intro" id="equipIntro"></p>
-  <div class="equip-legend">
-    <span><i class="dot o"></i> Obligatorio · necesario para publicar</span>
-    <span><i class="dot r"></i> Recomendado · mejora reseñas y precio</span>
-  </div>
-  <div class="equip-grid" id="equipGrid"></div>
-  <p class="equip-note">Cantidades sugeridas para el estándar Distrito BA. Lo revisamos juntos en la visita de ingreso y te pasamos la lista de lo que falte.</p>
+  <h2>Equipamiento para publicar</h2>
+  <p class="eq-lead" id="eqLead"></p>
+  <div class="eq-kpis" id="eqKpis"></div>
+  <div class="eq-tabs" id="eqTabs" role="tablist"></div>
+  <div class="eq-card" id="eqPanels"></div>
+  <p class="eq-note">Estándar Distrito BA · versión <span id="eqVersion"></span>. Las cantidades se confirman en la visita de ingreso.</p>
 </section>
 
 <footer><span class="brand">Distrito BA</span>Proyección preparada el 13/12/2026 · Valores estimados en USD, no constituyen garantía de ingresos.</footer>
@@ -372,24 +389,54 @@ new Chart(document.getElementById('annualChart'),{type:'bar',
 ;
   const idx = Math.min(Math.max(CAPACIDAD, 2), 5) - 2;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const secs = INVENTARIO.secciones;
+  const all = secs.flatMap(s => s.items);
+  const nOb = all.filter(i => i.prioridad === 'O').length;
+  const nRec = all.length - nOb;
 
-  document.getElementById('equipIntro').textContent =
-    `Para recibir hasta ${CAPACIDAD} huéspedes con el estándar Distrito BA, el departamento necesita este equipamiento. ` +
-    `Si ya tenés parte, mejor: lo usamos de base.` +
-    (CAPACIDAD > 5 ? ' Para más de 5 huéspedes ajustamos las cantidades en la visita.' : '');
+  document.getElementById('eqVersion').textContent = INVENTARIO.version;
+  document.getElementById('eqLead').textContent =
+    `Este es el equipamiento con el que publicamos un departamento para ${CAPACIDAD} huéspedes. ` +
+    `Lo que ya tengas lo revisamos en la visita de ingreso: se usa lo que esté en buen estado y cumpla el estándar, y lo demás se reemplaza.` +
+    (CAPACIDAD > 5 ? ' Para más de 5 huéspedes ajustamos las cantidades en esa visita.' : '');
 
-  document.getElementById('equipGrid').innerHTML = INVENTARIO.secciones.map(sec => `
-    <div class="equip-card">
-      <h3><span>${sec.icono} ${esc(sec.nombre)}</span>${sec.nota ? `<small>${esc(sec.nota)}</small>` : ''}</h3>
-      ${sec.items.map(it => `
-        <div class="equip-row">
-          <div class="equip-name">
-            <i class="dot ${it.prioridad === 'O' ? 'o' : 'r'}"></i>
-            <div>${esc(it.item)}${it.spec ? `<span class="equip-spec">${esc(it.spec)}</span>` : ''}</div>
-          </div>
-          <span class="equip-qty">${esc(it.cant[idx])}</span>
-        </div>`).join('')}
-    </div>`).join('');
+  document.getElementById('eqKpis').innerHTML = `
+    <div class="eq-kpi"><b>${nOb} ítems</b><small>Obligatorios · necesarios para publicar</small></div>
+    <div class="eq-kpi rec"><b>${nRec} ítems</b><small>Recomendados · suman en reseñas y precio</small></div>
+    <div class="eq-kpi"><b>Visita de ingreso</b><small>Revisamos lo que hay y te pasamos la lista de compras</small></div>`;
+
+  const rows = items => items.map(it => `
+    <tr class="${it.prioridad === 'O' ? '' : 'eq-rec'}">
+      <td>${esc(it.item)}</td>
+      <td class="eq-qty">${esc(it.cant[idx])}</td>
+      <td class="eq-det">${esc(it.spec || '')}</td>
+    </tr>`).join('');
+
+  document.getElementById('eqTabs').innerHTML = secs.map((s, i) =>
+    `<button class="eq-tab${i === 0 ? ' active' : ''}" role="tab" data-i="${i}">${esc(s.nombre)}</button>`).join('');
+
+  document.getElementById('eqPanels').innerHTML = secs.map((s, i) => {
+    const ob = s.items.filter(it => it.prioridad === 'O');
+    const rec = s.items.filter(it => it.prioridad !== 'O');
+    return `
+    <div class="eq-panel${i === 0 ? ' active' : ''}" data-i="${i}">
+      <h3>${esc(s.nombre)}</h3>
+      ${s.nota ? `<div class="eq-panel-note">${esc(s.nota)}</div>` : ''}
+      <table class="eq-table">
+        <thead><tr><th>Ítem</th><th class="eq-qty">Cantidad</th><th class="eq-det">Detalle</th></tr></thead>
+        <tbody>
+          ${rows(ob)}
+          ${rec.length ? `<tr class="eq-group"><td colspan="3">Recomendado</td></tr>${rows(rec)}` : ''}
+        </tbody>
+      </table>
+    </div>`;
+  }).join('');
+
+  document.getElementById('eqTabs').addEventListener('click', e => {
+    const b = e.target.closest('.eq-tab'); if (!b) return;
+    document.querySelectorAll('#equipamiento .eq-tab, #equipamiento .eq-panel').forEach(el =>
+      el.classList.toggle('active', el.dataset.i === b.dataset.i));
+  });
 })();
 </script>
 </body>
