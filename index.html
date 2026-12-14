@@ -63,11 +63,30 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 .strategy-item p{font-size:.92rem;color:#3d463e}
 footer{background:var(--green-dark);color:#cfc9bc;text-align:center;padding:30px;font-size:.85rem}
 footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
+
+  #equipamiento .equip-intro { max-width: 720px; color: #555; margin-bottom: 1.25rem; }
+  #equipamiento .equip-legend { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.75rem; font-size: .85rem; color: #555; }
+  #equipamiento .equip-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  #equipamiento .dot { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; }
+  #equipamiento .dot.o { background: var(--green); }
+  #equipamiento .dot.r { background: transparent; border: 1.5px solid var(--gold); }
+  #equipamiento .equip-grid { columns: 3 300px; column-gap: 1.25rem; }
+  #equipamiento .equip-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); break-inside: avoid; margin-bottom: 1.25rem; display: inline-block; width: 100%; }
+  #equipamiento .equip-card h3 { margin: 0; padding: .9rem 1.1rem; background: var(--green); color: #fff; font-family: 'Bakbak One', sans-serif; font-weight: 400; font-size: 1.1rem; letter-spacing: .02em; display: flex; justify-content: space-between; align-items: baseline; }
+  #equipamiento .equip-card h3 small { font-family: 'Inter', sans-serif; font-size: .75rem; opacity: .75; }
+  #equipamiento .equip-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .7rem 1.1rem; border-bottom: 1px solid #eee; }
+  #equipamiento .equip-row:last-child { border-bottom: 0; }
+  #equipamiento .equip-name { font-size: .92rem; color: #222; display: flex; gap: .5rem; align-items: flex-start; }
+  #equipamiento .equip-name .dot { margin-top: .4rem; flex: none; }
+  #equipamiento .equip-spec { display: block; font-size: .78rem; color: #888; margin-top: .15rem; }
+  #equipamiento .equip-qty { flex: none; background: var(--cream); color: var(--green); font-weight: 600; font-size: .82rem; padding: .25rem .65rem; border-radius: 999px; white-space: nowrap; }
+  #equipamiento .equip-note { margin-top: 1.5rem; font-size: .85rem; color: #777; }
+  @media print { #equipamiento .equip-grid { columns: 2; } #equipamiento .equip-card { margin-bottom: 1rem; box-shadow: none; border: 1px solid #ddd; } }
 </style>
 </head>
 <body>
 <nav><span class="brand">Distrito BA</span>
-<div class="links"><a href="#depto">El depto</a><a href="#mercado">Mercado</a><a href="#heatmap">Mapa de calor</a><a href="#resultados">Resultados</a><a href="#proyeccion">Proyección</a><a href="#estrategia">Estrategia</a></div></nav>
+<div class="links"><a href="#depto">El depto</a><a href="#mercado">Mercado</a><a href="#heatmap">Mapa de calor</a><a href="#resultados">Resultados</a><a href="#proyeccion">Proyección</a><a href="#estrategia">Estrategia</a><a href="#equipamiento">Equipamiento</a></div></nav>
 
 <header class="hero">
   <p class="tag">Propuesta para Ariel Liniado</p>
@@ -182,6 +201,18 @@ footer .brand{color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
   </div>
 </section>
 
+<section class="block" id="equipamiento">
+  <p class="section-tag">07 · Equipamiento</p>
+  <h2>Qué necesita el depto</h2>
+  <p class="equip-intro" id="equipIntro"></p>
+  <div class="equip-legend">
+    <span><i class="dot o"></i> Obligatorio · necesario para publicar</span>
+    <span><i class="dot r"></i> Recomendado · mejora reseñas y precio</span>
+  </div>
+  <div class="equip-grid" id="equipGrid"></div>
+  <p class="equip-note">Cantidades sugeridas para el estándar Distrito BA. Lo revisamos juntos en la visita de ingreso y te pasamos la lista de lo que falte.</p>
+</section>
+
 <footer><span class="brand">Distrito BA</span>Proyección preparada el 13/12/2026 · Valores estimados en USD, no constituyen garantía de ingresos.</footer>
 
 <script>
@@ -239,6 +270,127 @@ new Chart(document.getElementById('annualChart'),{type:'bar',
   plugins:{title:{display:true,text:'Ingresos anuales por escenario (USD)',font:{size:14}},
    tooltip:{callbacks:{label:c=>`${c.dataset.label}: USD ${fmt(c.raw)}`}}},
   scales:{y:{ticks:{callback:v=>'USD '+fmt(v)}}}}});
+</script>
+<script>
+(function () {
+  const CAPACIDAD = 2;
+  const INVENTARIO = {
+  "version": "dic 2026",
+  "nota": "Estándar de equipamiento Distrito BA. cant = cantidades para 2, 3, 4 y 5 huéspedes. prioridad: O = Obligatorio, R = Recomendado. sufijo se agrega a la cantidad (ej. 'por baño').",
+  "secciones": [
+    {"nombre": "Dormitorio", "icono": "🛏️", "items": [
+      {"item": "Cama", "prioridad": "O", "cant": ["1 matrimonial", "1 mat. + 1 ind.", "2 matrimoniales", "2 mat. + 1 ind."], "spec": "Colchón firme, sin manchas ni hundimientos"},
+      {"item": "Almohadas", "prioridad": "O", "cant": [3, 4, 5, 6], "spec": "Fibra siliconada"},
+      {"item": "Protector de colchón", "prioridad": "O", "cant": [1, 2, 2, 3], "spec": "Impermeable"},
+      {"item": "Protector de almohada", "prioridad": "O", "cant": [3, 4, 5, 6], "spec": ""},
+      {"item": "Juegos de sábanas", "prioridad": "O", "cant": [3, 6, 6, 9], "spec": "Blancas · 1 puesto, 1 en lavandería, 1 de repuesto"},
+      {"item": "Edredón", "prioridad": "O", "cant": [1, 2, 2, 3], "spec": "Blanco, apto todo el año"},
+      {"item": "Funda de edredón", "prioridad": "O", "cant": [2, 4, 4, 6], "spec": "Blanca"},
+      {"item": "Pie de cama o manta", "prioridad": "R", "cant": [1, 2, 2, 3], "spec": "Color neutro"},
+      {"item": "Juegos de toallón + toalla", "prioridad": "O", "cant": [6, 9, 12, 15], "spec": "Blancos, 500 g/m² o más"},
+      {"item": "Mesa de luz", "prioridad": "O", "cant": [2, 3, 4, 5], "spec": ""},
+      {"item": "Velador", "prioridad": "O", "cant": [2, 3, 4, 5], "spec": "Luz cálida"},
+      {"item": "Perchas", "prioridad": "O", "cant": [10, 15, 20, 25], "spec": "Todas iguales, no de alambre"},
+      {"item": "Cortinas blackout o persianas", "prioridad": "O", "cant": ["1 por ventana", "1 por ventana", "1 por ventana", "1 por ventana"], "spec": "Oscurecimiento total"}
+    ]},
+    {"nombre": "Living / Comedor", "icono": "🛋️", "items": [
+      {"item": "Mesa de comedor", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Con lugar para todos los huéspedes"},
+      {"item": "Sillas", "prioridad": "O", "cant": [4, 4, 4, 6], "spec": ""},
+      {"item": "Sillón", "prioridad": "O", "cant": [1, 1, 1, 2], "spec": ""},
+      {"item": "Mesa ratona", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Rack de TV", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Manta para sillón", "prioridad": "R", "cant": [2, 2, 2, 3], "spec": ""},
+      {"item": "Espejo de cuerpo entero", "prioridad": "R", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Lámpara de pie o de lectura", "prioridad": "R", "cant": [1, 1, 1, 1], "spec": "Luz cálida"},
+      {"item": "Decoración", "prioridad": "R", "cant": ["A criterio", "A criterio", "A criterio", "A criterio"], "spec": "Cuadros, velas, objetos · sin objetos personales"}
+    ]},
+    {"nombre": "Cocina", "icono": "🍳", "items": [
+      {"item": "Anafe con horno", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Sartenes (grande, mediana y chica)", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "2 de cada"], "spec": "Antiadherentes"},
+      {"item": "Ollas (grande, mediana y chica)", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "2 de cada"], "spec": ""},
+      {"item": "Jarrito", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Fuente de horno y asadera", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": ""},
+      {"item": "Platos playos, hondos y de postre", "prioridad": "O", "cant": ["4 de cada", "6 de cada", "8 de cada", "10 de cada"], "spec": "Blancos lisos, mismo juego"},
+      {"item": "Bowls", "prioridad": "R", "cant": [2, 3, 4, 5], "spec": ""},
+      {"item": "Vasos, copas de vino y tazas", "prioridad": "O", "cant": ["4 de cada", "6 de cada", "8 de cada", "10 de cada"], "spec": "Mismo modelo"},
+      {"item": "Cubiertos (tenedor, cuchillo, cuchara, cucharita)", "prioridad": "O", "cant": ["6 de cada", "6 de cada", "8 de cada", "10 de cada"], "spec": "Mismo juego"},
+      {"item": "Cuchillo de cocina y tabla para picar", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": "Cuchillo con filo"},
+      {"item": "Utensilios (espátula, espumadera, cucharón)", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": ""},
+      {"item": "Colador, rallador, abrelatas y sacacorchos", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": ""},
+      {"item": "Cuchillo de pan, pinza y tijera", "prioridad": "R", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": ""},
+      {"item": "Ensaladera", "prioridad": "O", "cant": [1, 1, 2, 2], "spec": ""},
+      {"item": "Jarra de agua", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Salero y pimentero", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Tuppers", "prioridad": "R", "cant": [4, 4, 4, 5], "spec": "Con tapa"},
+      {"item": "Cubeteras", "prioridad": "O", "cant": [2, 2, 2, 2], "spec": ""},
+      {"item": "Escurridor de platos", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Repasadores", "prioridad": "O", "cant": [4, 4, 4, 4], "spec": "Se cambian en cada limpieza"},
+      {"item": "Individuales", "prioridad": "R", "cant": [4, 4, 4, 6], "spec": "1 por silla"},
+      {"item": "Tacho de basura", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Con tapa"}
+    ]},
+    {"nombre": "Baño", "icono": "🛁", "nota": "Cantidades por baño", "items": [
+      {"item": "Dispensers (jabón de manos, shampoo, acondicionador, jabón de ducha)", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": "Rellenables y etiquetados"},
+      {"item": "Portacepillos", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Portarrollos", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Alfombra de baño", "prioridad": "O", "cant": [2, 2, 2, 2], "spec": "1 puesta, 1 de recambio"},
+      {"item": "Tacho de basura", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Con tapa"},
+      {"item": "Escobilla de inodoro", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""}
+    ]},
+    {"nombre": "Electrodomésticos", "icono": "⚡", "items": [
+      {"item": "Heladera con freezer", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Microondas", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Pava eléctrica", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Cafetera", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "De cápsulas o de filtro"},
+      {"item": "Tostadora", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Smart TV", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Con apps de streaming · el cable no hace falta"},
+      {"item": "Aire acondicionado frío/calor", "prioridad": "O", "cant": ["1 por ambiente", "1 por ambiente", "1 por ambiente", "1 por ambiente"], "spec": ""},
+      {"item": "Calefacción", "prioridad": "O", "cant": ["Según caso", "Según caso", "Según caso", "Según caso"], "spec": "Solo si el aire no es frío/calor"},
+      {"item": "Secador de pelo", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Plancha y tabla de planchar", "prioridad": "R", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Lavarropas", "prioridad": "R", "cant": [1, 1, 1, 1], "spec": "Clave para estadías largas"}
+    ]},
+    {"nombre": "Conectividad y acceso", "icono": "📶", "items": [
+      {"item": "WiFi", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Mínimo 300 Mb"},
+      {"item": "Cerradura inteligente o caja de llaves", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Para el self check-in"},
+      {"item": "Caja fuerte", "prioridad": "R", "cant": [1, 1, 1, 1], "spec": ""}
+    ]},
+    {"nombre": "Seguridad", "icono": "🧯", "items": [
+      {"item": "Detector de humo", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Cerca de la cocina"},
+      {"item": "Detector de monóxido de carbono", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Si hay artefactos a gas"},
+      {"item": "Matafuegos", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": "Con carga vigente"},
+      {"item": "Botiquín de primeros auxilios", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""}
+    ]},
+    {"nombre": "Limpieza", "icono": "🧹", "items": [
+      {"item": "Escoba, pala, secador de piso y balde", "prioridad": "O", "cant": ["1 de cada", "1 de cada", "1 de cada", "1 de cada"], "spec": ""},
+      {"item": "Trapos de piso", "prioridad": "O", "cant": [3, 3, 3, 3], "spec": ""},
+      {"item": "Sopapa", "prioridad": "O", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Aspiradora", "prioridad": "R", "cant": [1, 1, 1, 1], "spec": ""},
+      {"item": "Productos de limpieza", "prioridad": "O", "cant": ["Kit inicial", "Kit inicial", "Kit inicial", "Kit inicial"], "spec": "Lavandina, detergente, multiuso, esponjas"}
+    ]}
+  ]
+}
+;
+  const idx = Math.min(Math.max(CAPACIDAD, 2), 5) - 2;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  document.getElementById('equipIntro').textContent =
+    `Para recibir hasta ${CAPACIDAD} huéspedes con el estándar Distrito BA, el departamento necesita este equipamiento. ` +
+    `Si ya tenés parte, mejor: lo usamos de base.` +
+    (CAPACIDAD > 5 ? ' Para más de 5 huéspedes ajustamos las cantidades en la visita.' : '');
+
+  document.getElementById('equipGrid').innerHTML = INVENTARIO.secciones.map(sec => `
+    <div class="equip-card">
+      <h3><span>${sec.icono} ${esc(sec.nombre)}</span>${sec.nota ? `<small>${esc(sec.nota)}</small>` : ''}</h3>
+      ${sec.items.map(it => `
+        <div class="equip-row">
+          <div class="equip-name">
+            <i class="dot ${it.prioridad === 'O' ? 'o' : 'r'}"></i>
+            <div>${esc(it.item)}${it.spec ? `<span class="equip-spec">${esc(it.spec)}</span>` : ''}</div>
+          </div>
+          <span class="equip-qty">${esc(it.cant[idx])}</span>
+        </div>`).join('')}
+    </div>`).join('');
+})();
 </script>
 </body>
 </html>
